@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "concurrency-and-parallelism-demo"
+version = "0.1.0"
+description = "Comprehensive Python demo illustrating concurrency and parallelism using threads, processes, and async programming"
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Karthik Ravi"}]
+requires-python = "==3.11.*"
+keywords = ["concurrency", "parallelism", "threading", "multiprocessing", "asyncio", "python", "demo"]
+
+dependencies = [
+    "requests>=2.28.0",
+    "aiohttp>=3.8.0",
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit",
+    "ruff",
+    "black",
+]
+
+[project.urls]
+Homepage = "https://github.com/karthik-ravi-1537/Concurrency-and-Parallelism-Demo"
+Repository = "https://github.com/karthik-ravi-1537/Concurrency-and-Parallelism-Demo.git"
+Issues = "https://github.com/karthik-ravi-1537/Concurrency-and-Parallelism-Demo/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["benchmarks*", "docs*", "examples*"]
+exclude = ["tests*", ".venv*", "build*", "dist*"]
+
+[tool.setuptools]
+py-modules = ["utils", "threading_demo", "multiprocessing_demo", "threading_io_demo", "asyncio_io_demo", "test_setup"]
+
+[tool.black]
+line-length = 120
+skip-string-normalization = false
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes errors
+    "I",    # import sorting
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+    "B008",  # function calls in argument defaults
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--cov=. --cov-report=html --cov-report=term-missing"
